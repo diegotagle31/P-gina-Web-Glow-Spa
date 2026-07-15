@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: theme("colors.cream.50");
+  color: theme("colors.ink.900");
+  font-weight: 500; /* Montserrat Medium por defecto */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700; /* Montserrat Bold para todos los títulos */
+}
+
+::selection {
+  background-color: theme("colors.blush.300");
+  color: theme("colors.ink.900");
+}
