@@ -44,9 +44,10 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <Image
             src="/images/logo-glow-spa.svg"
             alt="Glow Spa"
-            width={140}
-            height={32}
-            className="h-8 w-auto"
+            width={89}
+            height={128}
+            className="h-12 w-auto"
+            unoptimized
           />
           <button
             type="button"

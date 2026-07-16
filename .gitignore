@@ -28,3 +28,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .claude/
+
+# archivos fuente del logo (.eps/.svg originales) — ya procesados en public/images
+/LOGOS/
+
+# Node.js portátil usado solo para desarrollo local en este entorno
+/.node-local/

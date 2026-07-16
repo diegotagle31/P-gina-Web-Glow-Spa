@@ -10,7 +10,7 @@ export function Testimonials() {
         <SectionHeading
           eyebrow="Reseñas"
           title="Lo que dicen de Glow Spa"
-          description="Ejemplos de muestra para ilustrar el diseño de esta sección — se reemplazarán por reseñas reales."
+          description="La experiencia de quienes ya nos visitaron."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">

@@ -42,21 +42,19 @@ src/
     opengraph-image.tsx      Imagen OG dinámica (next/og)
   components/
     layout/                 Header, TopBar, MobileMenu, Footer, WhatsAppButton, CookieBanner
-    sections/                Hero, FeaturedTreatments, BeforeAfter, etc.
-    ui/                      Button, Container, SectionHeading, Accordion, BeforeAfterSlider, StarRating
+    sections/                Hero, FeaturedTreatments, Testimonials, etc.
+    ui/                      Button, Container, SectionHeading, Accordion, StarRating
     analytics/               MetaPixel.tsx, GoogleAnalytics.tsx
   data/
     business.ts              Datos de contacto, horarios, ubicación, redes
     treatments.ts             Categorías y tratamientos
-    testimonials.ts           Reseñas de ejemplo
+    testimonials.ts           Reseñas de clientas
     faq.ts                    Preguntas frecuentes
   lib/
     whatsapp.ts               Generador de enlaces de WhatsApp
     seo.ts                    Helper de metadata + JSON-LD
 public/
-  images/                    Imágenes placeholder (SVG)
-scripts/
-  generate-placeholders.py   Script usado para generar los placeholders
+  images/                    Fotografías reales + imágenes generadas con IA
 ```
 
 ## 1. Instalar dependencias
@@ -100,7 +98,6 @@ tocar componentes** para actualizar información:
 | Tratamientos, categorías, descripciones, duración, precios | [`src/data/treatments.ts`](src/data/treatments.ts) |
 | Reseñas | [`src/data/testimonials.ts`](src/data/testimonials.ts) |
 | Preguntas frecuentes | [`src/data/faq.ts`](src/data/faq.ts) |
-| Tratamientos del comparador antes/después | [`src/data/beforeAfter.ts`](src/data/beforeAfter.ts) |
 
 El campo `price` en `treatments.ts` está listo pero en `null` (no se
 muestran precios). Para mostrarlos, actualiza el valor y ajusta el
@@ -108,67 +105,74 @@ componente que renderiza cada tarjeta si quieres mostrarlo en pantalla.
 
 ## 4. Sustituir las imágenes
 
-Todas las imágenes actuales en `public/images/*.svg` son **placeholders
-temporales** (generados con `scripts/generate-placeholders.py`) y tienen
-nombres descriptivos, por ejemplo:
+Ya no quedan placeholders genéricos: todas las imágenes de `public/images/`
+son fotografías reales del spa o imágenes fotorrealistas generadas con
+IA (Higgsfield) a partir de esas fotos reales. El único archivo que
+sigue siendo un SVG es el logotipo.
 
-- `hero-glow-spa.svg` → imagen de portada del Hero
-- `tratamiento-facial.svg`, `tratamiento-moldeo-corporal.svg`, etc. → categorías
-- `facial-hidra.svg`, `dermapen.svg`, `hifu.svg`, etc. → fichas de tratamiento en `/tratamientos`
-- `nosotros-equipo.svg`, `nosotros-espacio.svg` → página Nosotros
-- `antes-facial-hidra.svg` / `despues-facial-hidra.svg` (y su equivalente para los otros 5 tratamientos) → comparador de antes/después, definidos en [`src/data/beforeAfter.ts`](src/data/beforeAfter.ts)
+**Categorías y fichas de tratamiento** (`/tratamientos` y la sección
+"Tratamientos destacados" del inicio): 16 imágenes fotorrealistas
+generadas con IA, mostrando a una cosmetóloga atendiendo a una clienta
+dentro de las cabinas reales de Glow Spa, con el logo pequeño bordado
+en el uniforme. Cada una está marcada como imagen ilustrativa (ver
+sección siguiente). Para reemplazar cualquiera por una foto real de tu
+equipo, usa el mismo nombre de archivo (por ejemplo
+`facial-hidra.png`, `tratamiento-facial.png`) en `public/images/`.
 
-**Para reemplazarlas:** agrega tu fotografía real (`.jpg` o `.webp`) a
-`public/images/` y actualiza la ruta `src` en el componente
-correspondiente (o, más simple, usa el mismo nombre de archivo pero con
-la extensión `.jpg`/`.webp` y actualiza las referencias en los
-componentes de `src/components/sections/`).
+**Para agregar o cambiar cualquier imagen:** coloca tu archivo (`.jpg`,
+`.png` o `.webp`) en `public/images/` y actualiza la ruta `src` en el
+componente o en `src/data/treatments.ts` correspondiente.
 
 ### Fotografías reales del spa
 
-Recibimos varias fotografías reales del interior de Glow Spa (sala de
-tratamiento con el equipo de HIFU, recepción con el logo retroiluminado,
-la sala de dos camillas con el mural "Let yourself glow", y la sala con
-el mural "Relax, estás en buenas manos"). No es posible extraerlas
-automáticamente del chat como archivos — deben guardarse manualmente.
+Ya se cargaron 9 fotografías reales del interior de Glow Spa en
+`public/images/` y están conectadas en el sitio:
 
-El código **ya apunta a estos 4 archivos** (fuera de la sección
-antes/después, tal como se pidió), así que en cuanto los guardes con
-estos nombres exactos en `public/images/`, las fotos aparecen solas, sin
-tocar ningún componente:
+| Archivo | Se usa en |
+| --- | --- |
+| `hero-glow-spa.png` | Fondo del Hero (portada) — [`Hero.tsx`](src/components/sections/Hero.tsx) |
+| `cta-glow-spa.png` | Fondo de "Tu próxima experiencia Glow" — [`CTASection.tsx`](src/components/sections/CTASection.tsx) |
+| `nosotros-equipo.png` | Nosotros, primera imagen — [`nosotros/page.tsx`](src/app/nosotros/page.tsx) |
+| `nosotros-espacio.png` | Nosotros, segunda imagen — [`nosotros/page.tsx`](src/app/nosotros/page.tsx) |
+| `nosotros-galeria-1.png` a `nosotros-galeria-5.png` | Galería "Un vistazo a Glow Spa" al final de Nosotros — [`nosotros/page.tsx`](src/app/nosotros/page.tsx) |
 
-| Guardar como | Se usa en | Foto sugerida |
-| --- | --- | --- |
-| `public/images/hero-glow-spa.jpg` | Fondo del Hero (portada) — [`Hero.tsx`](src/components/sections/Hero.tsx) | Recepción con el logo retroiluminado |
-| `public/images/cta-glow-spa.jpg` | Fondo de la sección "Tu próxima experiencia Glow" — [`CTASection.tsx`](src/components/sections/CTASection.tsx) | Sala de dos camillas, mural "Let yourself glow" |
-| `public/images/nosotros-equipo.jpg` | Primera imagen de la página Nosotros — [`nosotros/page.tsx`](src/app/nosotros/page.tsx) | Sala de tratamiento con el equipo de HIFU |
-| `public/images/nosotros-espacio.jpg` | Segunda imagen de la página Nosotros — [`nosotros/page.tsx`](src/app/nosotros/page.tsx) | Sala con el mural "Relax, estás en buenas manos" |
+Para cambiar cuál foto va en cuál lugar, solo edita el `src` del
+`<Image>` correspondiente (todas viven en esos dos archivos) — no hace
+falta renombrar nada más.
 
-Mientras no exista el archivo, esa sección se ve con un fondo oscuro o
-claro liso (no rota la página). Usa `.jpg` o `.webp`; si usas otra
-extensión, actualiza el `src` en el componente correspondiente.
+**Nota de rendimiento:** estos archivos originales pesan varios MB cada
+uno (son capturas sin comprimir). Next.js los optimiza automáticamente
+al servirlos (los redimensiona y convierte a WebP/AVIF vía
+`/_next/image`), así que el peso real que descarga el visitante es
+mucho menor — pero antes de subir el proyecto a un repositorio Git,
+considera comprimir los originales (por ejemplo con Squoosh o
+TinyPNG) para no inflar el tamaño del repositorio.
 
-Una vez que ya no quede ningún `.svg` en `public/images` (solo quedarán
-los del comparador antes/después, que siguen siendo placeholders),
-puedes quitar `unoptimized` y `dangerouslyAllowSVG` de
-`next.config.mjs` para recuperar la optimización automática de imágenes
-en las fotos reales.
+Los pocos `.svg` que quedan (categorías de tratamiento, fichas de
+`/tratamientos` y el logotipo) tienen la propiedad `unoptimized` en su
+`<Image>` porque el optimizador de Next.js no procesa SVG de forma
+fiable — no necesitan ningún cambio en `next.config.mjs`.
 
 ### Logotipo
 
-Tu logo original (el ícono circular dorado con hojas + "GLOW SPA") no
-pudo extraerse del chat como archivo, así que se recreó como una
-aproximación vectorial en:
+Se usa el logotipo vectorial real de Glow Spa (el ícono de flor de loto
+dorado + "GLOW" + "SPA" apilados), tomado de los archivos que dejaste en
+la carpeta `LOGOS/` y guardado como:
 
-- [`public/images/logo-glow-spa.svg`](public/images/logo-glow-spa.svg) — versión oscura, para fondos claros (header, menú móvil)
-- [`public/images/logo-glow-spa-light.svg`](public/images/logo-glow-spa-light.svg) — versión clara, para el fondo oscuro del footer
+- [`public/images/logo-glow-spa.svg`](public/images/logo-glow-spa.svg)
 
-Es una recreación aproximada, no el archivo de marca original. Para
-usar tu logo real: guarda el archivo (idealmente `.svg` con fondo
-transparente) con esos mismos nombres en `public/images/`, y listo —
-no necesitas tocar el código de [`Header.tsx`](src/components/layout/Header.tsx),
-[`MobileMenu.tsx`](src/components/layout/MobileMenu.tsx) ni
-[`Footer.tsx`](src/components/layout/Footer.tsx).
+Se usa el mismo archivo en el header, el menú móvil y el footer: como es
+dorado sobre fondo transparente, se ve bien tanto en fondos claros como
+en el fondo oscuro del footer. Se le quitó el rectángulo de fondo blanco
+que traía el archivo original para que quedara transparente.
+
+La carpeta `LOGOS/` (con los `.eps`/`.svg` originales) se agregó a
+`.gitignore` porque son archivos fuente de diseño, no parte del sitio —
+ya están procesados en `public/images/`.
+
+Si más adelante te mandan una versión más simple/plana del ícono (sin
+el detalle de sombreado), o quieres una versión de solo el ícono sin el
+texto "GLOW SPA" para espacios muy pequeños, avísame y la preparo.
 
 Una vez que ya no uses ningún `.svg` en `public/images`, puedes quitar
 `dangerouslyAllowSVG` de `next.config.mjs`.
@@ -243,22 +247,21 @@ variables para producción.
 
 ## 11. Qué información debe revisarse antes de publicar
 
-Ya se cargaron las 4 sucursales (Condesa, Polanco, Nápoles y Mixcoac) y el
-número de WhatsApp real en [`src/data/business.ts`](src/data/business.ts).
-Los enlaces "Cómo llegar" y los mapas embebidos se generan automáticamente
-a partir de esas direcciones (no requieren una URL de Maps "compartir"
-manual). Aun así, falta confirmar/agregar lo marcado como "PENDIENTE":
+Ya se cargaron las 4 sucursales (Condesa, Polanco, Nápoles y Mixcoac), sus
+enlaces reales de Google Maps, sus coordenadas exactas y el número de
+WhatsApp real en [`src/data/business.ts`](src/data/business.ts). Los
+mapas embebidos se generan automáticamente a partir de esas coordenadas.
+Aun así, falta confirmar/agregar lo marcado como "PENDIENTE":
 
 - [ ] Correo electrónico real
-- [ ] Coordenadas exactas de la sucursal Condesa (`geo.latitude` / `geo.longitude` en `business.ts`) — actualmente son aproximadas
+- [ ] Confirmar el horario de lunes a viernes — se cargó como 8:00–20:00 a partir de "8am a pm"; confirma la hora exacta de cierre
 - [ ] Código postal de cada sucursal (`business.address.postalCode`)
 - [ ] Confirmar si el teléfono de contacto general debe ser distinto al número de WhatsApp
 - [ ] Perfiles reales de Instagram y Facebook
 - [ ] Razón social (`legalName`) para el aviso de privacidad
-- [ ] Guardar los 4 archivos de fotografías reales (ver "Fotografías reales del spa" en la sección 4) — el código ya los espera, solo falta colocarlos
-- [ ] Logotipo real (ver "Logotipo" en la sección 4) — actualmente es una recreación aproximada
-- [ ] Reseñas reales (`src/data/testimonials.ts`) — las actuales son de
-      ejemplo y están claramente marcadas como tal
+- [x] Fotografías reales del spa — ya cargadas (ver "Fotografías reales del spa" en la sección 4); pendiente comprimirlas antes de subir el repositorio
+- [x] Logotipo real — ya cargado (ver "Logotipo" en la sección 4)
+- [x] Reseñas reales — ya cargadas 5 reseñas de clientas en `src/data/testimonials.ts`
 - [ ] Revisión legal de las tres páginas legales (`aviso-de-privacidad`,
       `terminos-y-condiciones`, `politica-de-cancelaciones`) por un
       profesional — el contenido actual es una plantilla preliminar
@@ -272,12 +275,14 @@ manual). Aun así, falta confirmar/agregar lo marcado como "PENDIENTE":
   (`src/components/sections/ContactForm.tsx`) arma un mensaje con los
   datos capturados y abre WhatsApp con el texto prellenado — no hay
   almacenamiento de datos en servidor.
-- **Imágenes placeholder en SVG:** no fue posible descargar fotografías
-  reales, así que se generaron placeholders SVG locales con nombres
-  descriptivos (ver `scripts/generate-placeholders.py`). El proyecto
-  incluye `dangerouslyAllowSVG` en `next.config.mjs` únicamente para
-  poder previsualizar estos SVG con `next/image`; quítalo cuando ya no
-  los uses.
+- **Fotos reales + imágenes generadas con IA:** el hero, la página
+  Nosotros y la sección de CTA usan fotografías reales del spa. Las 16
+  imágenes de categorías y tratamientos se generaron con Higgsfield
+  (modelo `nano_banana_pro`), usando esas mismas fotos como referencia
+  del espacio y del logo, para que las cabinas y el uniforme coincidan
+  con la marca real. El único archivo `.svg` restante es el logotipo,
+  que lleva la propiedad `unoptimized` en su `<Image>` porque el
+  optimizador de Next.js no procesa SVG de forma fiable.
 - **Favicon e imagen Open Graph dinámicos:** se generan con
   `next/og` (`ImageResponse`) en `src/app/icon.tsx` y
   `src/app/opengraph-image.tsx`, en vez de depender de archivos binarios

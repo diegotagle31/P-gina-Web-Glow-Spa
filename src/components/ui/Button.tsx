@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "outline";
+type Variant = "primary" | "secondary" | "outline" | "light";
 
 interface BaseProps {
   children: ReactNode;
@@ -17,6 +17,9 @@ const variantClasses: Record<Variant, string> = {
     "bg-blush-300 text-ink-900 hover:bg-blush-400 border border-blush-300",
   outline:
     "bg-transparent text-ink-900 border border-ink-900/30 hover:border-ink-900 hover:bg-ink-900/5",
+  // Fondo blanco sólido con texto oscuro: pensado para usarse sobre fotos,
+  // donde un botón transparente/translúcido perdería contraste.
+  light: "bg-cream-50 text-ink-900 hover:bg-cream-100 border border-cream-50",
 };
 
 const baseClasses =

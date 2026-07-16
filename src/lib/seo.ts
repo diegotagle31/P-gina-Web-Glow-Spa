@@ -68,8 +68,8 @@ export function buildMetadata({
  * JSON-LD tipo HealthAndBeautyBusiness, una entrada por cada sucursal en
  * `src/data/business.ts` (agrupadas con `@graph`). No se inventa
  * información: los valores pendientes ya están marcados como placeholder
- * en el origen de datos. Las coordenadas (`geo`) solo se incluyen para la
- * sucursal insignia, ya que es la única de la que tenemos un aproximado.
+ * en el origen de datos. Las coordenadas (`geo`) se toman de la ficha de
+ * Google Maps real de cada sucursal.
  */
 export function buildLocalBusinessJsonLd() {
   const openingHoursSpecification = business.hours
@@ -85,7 +85,7 @@ export function buildLocalBusinessJsonLd() {
 
   return {
     "@context": "https://schema.org",
-    "@graph": branches.map((branch, index) => ({
+    "@graph": branches.map((branch) => ({
       "@type": "HealthAndBeautyBusiness",
       "@id": `${siteUrl}/#${branch.slug}`,
       name: `${business.name} ${branch.name}`,
@@ -100,15 +100,11 @@ export function buildLocalBusinessJsonLd() {
         addressRegion: "CDMX",
         addressCountry: "MX",
       },
-      ...(index === 0
-        ? {
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: business.geo.latitude,
-              longitude: business.geo.longitude,
-            },
-          }
-        : {}),
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: branch.latitude,
+        longitude: branch.longitude,
+      },
       openingHoursSpecification,
       sameAs,
     })),

@@ -49,6 +49,12 @@ export function FeaturedTreatments() {
             </Link>
           ))}
         </div>
+
+        <p className="mt-10 text-xs text-ink-600/70 text-center font-body">
+          Las imágenes de esta sección son ilustrativas (generadas
+          digitalmente a partir de nuestro espacio real) y no representan
+          pacientes ni resultados reales.
+        </p>
       </Container>
     </section>
   );

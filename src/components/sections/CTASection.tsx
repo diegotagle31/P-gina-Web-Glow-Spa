@@ -6,10 +6,10 @@ import { getWhatsAppLink } from "@/lib/whatsapp";
 export function CTASection() {
   return (
     <section className="relative overflow-hidden bg-ink-900 py-20 md:py-28">
-      {/* Foto real del espacio Glow Spa. Ver README para dónde colocar el archivo. */}
+      {/* Foto real de la sala de dos camillas de Glow Spa. */}
       <Image
-        src="/images/cta-glow-spa.jpg"
-        alt="Espacio de Glow Spa"
+        src="/images/cta-glow-spa.png"
+        alt="Sala de tratamiento de Glow Spa"
         fill
         className="object-cover"
         sizes="100vw"

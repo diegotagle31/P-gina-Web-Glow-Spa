@@ -18,13 +18,14 @@ export function Footer() {
     <footer className="bg-ink-900 text-cream-100">
       <div className="mx-auto max-w-content px-6 md:px-10 py-16 grid gap-12 md:grid-cols-4">
         <div className="flex flex-col gap-4 md:col-span-2">
-          {/* Versión clara del logo, pensada para el fondo oscuro del footer */}
+          {/* El logotipo real es dorado sobre transparente: se ve bien tanto en fondos claros como oscuros. */}
           <Image
-            src="/images/logo-glow-spa-light.svg"
+            src="/images/logo-glow-spa.svg"
             alt="Glow Spa"
-            width={160}
-            height={36}
-            className="h-9 w-auto"
+            width={89}
+            height={128}
+            className="h-14 w-auto"
+            unoptimized
           />
           <p className="text-sm text-cream-100/70 leading-relaxed max-w-sm font-body">
             {business.shortDescription}

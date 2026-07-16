@@ -13,6 +13,14 @@ export const metadata: Metadata = buildMetadata({
   path: "/nosotros",
 });
 
+const galleryImages = [
+  { src: "/images/nosotros-galeria-1.png", alt: "Pasillo de Glow Spa" },
+  { src: "/images/nosotros-galeria-2.png", alt: "Sala de tratamiento de Glow Spa" },
+  { src: "/images/nosotros-galeria-3.png", alt: "Sala de tratamiento de Glow Spa" },
+  { src: "/images/nosotros-galeria-4.png", alt: "Sala de dos camillas de Glow Spa" },
+  { src: "/images/nosotros-galeria-5.png", alt: "Pasillo de Glow Spa" },
+];
+
 const values = [
   {
     icon: HeartHandshake,
@@ -50,7 +58,7 @@ export default function NosotrosPage() {
           <div className="grid items-center gap-12 md:grid-cols-2">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl2 shadow-soft">
               <Image
-                src="/images/nosotros-equipo.jpg"
+                src="/images/nosotros-equipo.png"
                 alt="Sala de tratamiento de Glow Spa"
                 fill
                 className="object-cover"
@@ -117,13 +125,35 @@ export default function NosotrosPage() {
             </div>
             <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-xl2 shadow-soft md:order-2">
               <Image
-                src="/images/nosotros-espacio.jpg"
+                src="/images/nosotros-espacio.png"
                 alt="Espacio de relajación de Glow Spa"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-cream-100/60 py-20 md:py-28">
+        <Container>
+          <SectionHeading eyebrow="Nuestro espacio" title="Un vistazo a Glow Spa" />
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {galleryImages.map((image) => (
+              <div
+                key={image.src}
+                className="relative aspect-[3/4] overflow-hidden rounded-xl2 shadow-soft"
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
+              </div>
+            ))}
           </div>
         </Container>
       </section>

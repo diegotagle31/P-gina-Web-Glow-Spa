@@ -10,13 +10,13 @@ export function Hero() {
   return (
     <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-ink-900">
       {/*
-        Foto real del espacio Glow Spa (recepción). Ver README para dónde
-        colocar el archivo. Para usar un video en su lugar, sustituye este
-        <Image> por un <video autoPlay muted loop playsInline> apuntando a
+        Foto real de la recepción de Glow Spa. Para usar un video en su
+        lugar, sustituye este <Image> por un
+        <video autoPlay muted loop playsInline> apuntando a
         /public/videos/hero-glow-spa.mp4 y mantén el overlay oscuro.
       */}
       <Image
-        src="/images/hero-glow-spa.jpg"
+        src="/images/hero-glow-spa.png"
         alt="Recepción de Glow Spa"
         fill
         priority
@@ -44,11 +44,7 @@ export function Hero() {
             <ButtonLink href={getWhatsAppLink()} external variant="secondary">
               Agendar por WhatsApp
             </ButtonLink>
-            <ButtonLink
-              href="/tratamientos"
-              variant="outline"
-              className="border-cream-50/40 text-cream-50 hover:bg-cream-50/10 hover:border-cream-50"
-            >
+            <ButtonLink href="/tratamientos" variant="light">
               Conocer tratamientos
             </ButtonLink>
           </div>

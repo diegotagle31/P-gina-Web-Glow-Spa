@@ -29,19 +29,16 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-content items-center justify-between px-6 py-4 md:px-10">
-        {/*
-          Logotipo recreado en SVG a partir de la referencia fotográfica
-          del spa. Sustituir /public/images/logo-glow-spa.svg por el
-          archivo de marca original (idealmente SVG) cuando esté disponible.
-        */}
+        {/* Logotipo real de Glow Spa (vectorial, ícono + wordmark apilados) */}
         <Link href="/" className="shrink-0">
           <Image
             src="/images/logo-glow-spa.svg"
             alt="Glow Spa"
-            width={140}
-            height={32}
-            className="h-8 w-auto md:h-9"
+            width={89}
+            height={128}
+            className="h-12 w-auto md:h-14"
             priority
+            unoptimized
           />
         </Link>
 

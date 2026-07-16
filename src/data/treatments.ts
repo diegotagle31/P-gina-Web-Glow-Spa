@@ -46,42 +46,42 @@ export const treatmentCategories: TreatmentCategory[] = [
     name: "Moldeo corporal",
     shortDescription:
       "Protocolos corporales enfocados en firmeza, contorno y bienestar general.",
-    image: "/images/tratamiento-moldeo-corporal.svg",
+    image: "/images/tratamiento-moldeo-corporal.png",
   },
   {
     slug: "faciales",
     name: "Tratamientos faciales",
     shortDescription:
       "Rituales faciales personalizados para hidratar, limpiar y renovar tu piel.",
-    image: "/images/tratamiento-facial.svg",
+    image: "/images/tratamiento-facial.png",
   },
   {
     slug: "gluteos",
     name: "Levantamiento de glúteos",
     shortDescription:
       "Protocolos de tecnología estética orientados a tono y firmeza.",
-    image: "/images/tratamiento-gluteos.svg",
+    image: "/images/tratamiento-gluteos.png",
   },
   {
     slug: "depilacion-laser",
     name: "Depilación láser",
     shortDescription:
       "Sesiones de depilación con tecnología láser adaptadas a cada tipo de piel.",
-    image: "/images/tratamiento-depilacion-laser.svg",
+    image: "/images/tratamiento-depilacion-laser.png",
   },
   {
     slug: "masajes",
     name: "Masajes y bienestar",
     shortDescription:
       "Experiencias de relajación y liberación de tensión muscular.",
-    image: "/images/tratamiento-masajes.svg",
+    image: "/images/tratamiento-masajes.png",
   },
   {
     slug: "bienestar",
     name: "Tecnología estética",
     shortDescription:
       "Equipos y protocolos de vanguardia integrados a tu plan personalizado.",
-    image: "/images/tratamiento-tecnologia.svg",
+    image: "/images/tratamiento-tecnologia.png",
   },
 ];
 
@@ -95,7 +95,7 @@ export const treatments: Treatment[] = [
     benefits: ["Hidratación profunda", "Piel con apariencia más luminosa", "Sensación de frescura inmediata"],
     duration: "60 min",
     price: null,
-    image: "/images/facial-hidra.svg",
+    image: "/images/facial-hidra.png",
     requiresConsultation: false,
   },
   {
@@ -107,7 +107,7 @@ export const treatments: Treatment[] = [
     benefits: ["Piel visiblemente más limpia", "Poros con apariencia más refinada", "Equilibrio general de la piel"],
     duration: "50 min",
     price: null,
-    image: "/images/limpieza-profunda.svg",
+    image: "/images/limpieza-profunda.png",
     requiresConsultation: false,
   },
   {
@@ -119,7 +119,7 @@ export const treatments: Treatment[] = [
     benefits: ["Textura de piel más uniforme", "Complemento a rutinas de cuidado facial"],
     duration: "45 min",
     price: null,
-    image: "/images/dermapen.svg",
+    image: "/images/dermapen.png",
     requiresConsultation: true,
   },
   {
@@ -131,7 +131,7 @@ export const treatments: Treatment[] = [
     benefits: ["Sensación de firmeza", "Protocolo personalizable según la zona"],
     duration: "75 min",
     price: null,
-    image: "/images/hifu.svg",
+    image: "/images/hifu.png",
     requiresConsultation: true,
   },
   {
@@ -143,7 +143,7 @@ export const treatments: Treatment[] = [
     benefits: ["Sensación de firmeza en la zona", "Rutina complementaria a hábitos saludables"],
     duration: "50 min",
     price: null,
-    image: "/images/moldeo-abdominal.svg",
+    image: "/images/moldeo-abdominal.png",
     requiresConsultation: true,
   },
   {
@@ -155,7 +155,7 @@ export const treatments: Treatment[] = [
     benefits: ["Sensación de ligereza", "Relajación general", "Complemento post-tratamiento"],
     duration: "50 min",
     price: null,
-    image: "/images/drenaje-linfatico.svg",
+    image: "/images/drenaje-linfatico.png",
     requiresConsultation: false,
   },
   {
@@ -167,7 +167,7 @@ export const treatments: Treatment[] = [
     benefits: ["Sensación de piernas más ligeras", "Momento de relajación"],
     duration: "40 min",
     price: null,
-    image: "/images/presoterapia.svg",
+    image: "/images/presoterapia.png",
     requiresConsultation: false,
   },
   {
@@ -179,7 +179,7 @@ export const treatments: Treatment[] = [
     benefits: ["Experiencia sensorial relajante", "Complemento a protocolos corporales"],
     duration: "50 min",
     price: null,
-    image: "/images/maderoterapia.svg",
+    image: "/images/maderoterapia.png",
     requiresConsultation: false,
   },
   {
@@ -191,7 +191,7 @@ export const treatments: Treatment[] = [
     benefits: ["Reducción progresiva de vello con el protocolo completo", "Sesiones personalizadas por zona"],
     duration: "30–60 min",
     price: null,
-    image: "/images/depilacion-laser.svg",
+    image: "/images/depilacion-laser.png",
     requiresConsultation: true,
   },
   {
@@ -203,7 +203,7 @@ export const treatments: Treatment[] = [
     benefits: ["Liberación de tensión muscular", "Momento de desconexión y calma"],
     duration: "60 min",
     price: null,
-    image: "/images/masaje-relajante.svg",
+    image: "/images/masaje-relajante.png",
     requiresConsultation: false,
   },
 ];

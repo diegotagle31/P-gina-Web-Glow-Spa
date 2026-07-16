@@ -124,6 +124,12 @@ export function TreatmentsExplorer() {
             No hay tratamientos en esta categoría todavía.
           </p>
         )}
+
+        <p className="mt-12 text-xs text-ink-600/70 text-center font-body">
+          Las imágenes de esta página son ilustrativas (generadas digitalmente
+          a partir de nuestro espacio real) y no representan pacientes ni
+          resultados reales.
+        </p>
       </Container>
     </section>
   );

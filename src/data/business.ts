@@ -30,50 +30,66 @@ export interface Branch {
   name: string; // ej. "Condesa"
   street: string; // domicilio completo, incluye interior
   city: string;
-  /** Enlace de búsqueda de Google Maps (funciona sin API key). */
+  latitude: number;
+  longitude: number;
+  /** Enlace real de Google Maps (ficha del lugar) para "Cómo llegar". */
   googleMapsUrl: string;
-  /** Mismo enlace en formato "embed" para usarse en un <iframe>. */
+  /** Enlace basado en coordenadas, en formato "embed" para un <iframe>. */
   googleMapsEmbedUrl: string;
 }
 
-function buildMapsLinks(street: string) {
-  const query = encodeURIComponent(`${street}, Ciudad de México, México`);
-  return {
-    googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${query}`,
-    googleMapsEmbedUrl: `https://www.google.com/maps?q=${query}&output=embed`,
-  };
+function buildEmbedUrl(latitude: number, longitude: number) {
+  return `https://www.google.com/maps?q=${latitude},${longitude}&z=17&output=embed`;
 }
 
-const branchesData: Array<Omit<Branch, "googleMapsUrl" | "googleMapsEmbedUrl">> = [
+const branchesData: Array<
+  Omit<Branch, "googleMapsEmbedUrl">
+> = [
   {
     slug: "condesa",
     name: "Condesa",
     street: "Av. Nuevo León 161, Int. 301",
     city: "Ciudad de México",
+    latitude: 19.4081144,
+    longitude: -99.1725799,
+    googleMapsUrl:
+      "https://www.google.com/maps/place/Av.+Nuevo+Le%C3%B3n+161,+Hip%C3%B3dromo,+Cuauht%C3%A9moc,+06100+Ciudad+de+M%C3%A9xico,+CDMX/@19.4081194,-99.1751548,1879m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85d1ff41fc9d6589:0xd3130e62a270ce3!8m2!3d19.4081144!4d-99.1725799!16s%2Fg%2F11c1xgj32z?entry=ttu",
   },
   {
     slug: "polanco",
     name: "Polanco",
     street: "Av. Moliere 328-A, Int. 302",
     city: "Ciudad de México",
+    latitude: 19.4367528,
+    longitude: -99.2012895,
+    googleMapsUrl:
+      "https://www.google.com/maps/place/Av+Moliere+328a,+Polanco,+Polanco+I+Secc,+Miguel+Hidalgo,+11560+Ciudad+de+M%C3%A9xico,+CDMX/@19.4367578,-99.2038644,939m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85d203914e69300f:0x314404a291dddcbd!8m2!3d19.4367528!4d-99.2012895!16s%2Fg%2F11wj25j_vt?entry=ttu",
   },
   {
     slug: "napoles",
     name: "Nápoles",
     street: "C. Montecito 11, Piso 1, Int. 101",
     city: "Ciudad de México",
+    latitude: 19.3949181,
+    longitude: -99.1727313,
+    googleMapsUrl:
+      "https://www.google.com/maps/place/GLOW+SPA+NAPOLES/@19.3944646,-99.1731113,308m/data=!3m1!1e3!4m6!3m5!1s0x85d1ff954e6fda87:0x510cf4658ad6d61b!8m2!3d19.3949181!4d-99.1727313!16s%2Fg%2F11xcjy5rv4?entry=ttu",
   },
   {
     slug: "mixcoac",
     name: "Mixcoac",
     street: "Av. Río Mixcoac 25, Piso 1, Int. 3C",
     city: "Ciudad de México",
+    latitude: 19.3669013,
+    longitude: -99.1799227,
+    googleMapsUrl:
+      "https://www.google.com/maps/place/Glow+Spa+Mixcoac/@19.3669063,-99.1824976,1880m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85d1fffba62860d7:0x94c584ac8c86ff03!8m2!3d19.3669013!4d-99.1799227!16s%2Fg%2F11z48gctd9?entry=ttu",
   },
 ];
 
 export const branches: Branch[] = branchesData.map((branch) => ({
   ...branch,
-  ...buildMapsLinks(branch.street),
+  googleMapsEmbedUrl: buildEmbedUrl(branch.latitude, branch.longitude),
 }));
 
 // Sucursal insignia, usada para la metadata general del sitio, el JSON-LD
@@ -88,23 +104,22 @@ export const business = {
     "Glow Spa: tratamientos faciales, corporales, depilación láser y experiencias de bienestar con atención personalizada, en Condesa, Polanco, Nápoles y Mixcoac, Ciudad de México.",
 
   // --- Contacto ---
-  // Mismo número que el de WhatsApp, en formato E.164 estándar (sin el "1"
-  // adicional que WhatsApp usa para celulares mexicanos). Reemplázalo si
-  // Glow Spa cuenta con una línea de atención telefónica distinta.
+  // Mismo número que el de WhatsApp, en formato E.164 estándar.
+  // Reemplázalo si Glow Spa cuenta con una línea de atención telefónica distinta.
   phoneDisplay: "+52 55 4538 7089",
   phoneE164: "+525545387089",
   email: "contacto@glowspa.example.mx", // PENDIENTE
 
   // --- WhatsApp ---
-  whatsappNumber: "5215545387089", // solo dígitos, con código de país, sin "+"
+  whatsappNumber: "525545387089", // solo dígitos, con código de país, sin "+"
   whatsappDefaultMessage:
     "Hola, me gustaría recibir información y agendar una cita en Glow Spa.",
 
   // --- Sucursales ---
-  // Todas las direcciones y enlaces de mapa se generan desde `branches`
-  // (arriba). Los componentes que solo necesitan "una" dirección (JSON-LD
-  // principal, hero, etc.) usan `address` / `googleMapsUrl`, que apuntan
-  // a la sucursal insignia (Condesa).
+  // Todas las direcciones, coordenadas y enlaces de mapa se generan desde
+  // `branches` (arriba). Los componentes que solo necesitan "una" dirección
+  // (JSON-LD principal, hero, etc.) usan `address` / `googleMapsUrl`, que
+  // apuntan a la sucursal insignia (Condesa).
   address: {
     street: flagship.street,
     neighborhood: flagship.name,
@@ -116,20 +131,20 @@ export const business = {
   googleMapsUrl: flagship.googleMapsUrl,
   googleMapsEmbedUrl: flagship.googleMapsEmbedUrl,
 
-  // Coordenadas aproximadas de la Condesa (PENDIENTE: usar coordenadas exactas)
+  // Coordenadas exactas de la sucursal Condesa (tomadas de su ficha de Google Maps).
   geo: {
-    latitude: 19.4109,
-    longitude: -99.1765,
+    latitude: flagship.latitude,
+    longitude: flagship.longitude,
   },
 
   // --- Horarios (editables, aplican a todas las sucursales salvo que se indique lo contrario) ---
   hours: [
-    { day: "lunes", label: "Lunes", hours: "10:00 – 20:00" },
-    { day: "martes", label: "Martes", hours: "10:00 – 20:00" },
-    { day: "miercoles", label: "Miércoles", hours: "10:00 – 20:00" },
-    { day: "jueves", label: "Jueves", hours: "10:00 – 20:00" },
-    { day: "viernes", label: "Viernes", hours: "10:00 – 20:00" },
-    { day: "sabado", label: "Sábado", hours: "10:00 – 18:00" },
+    { day: "lunes", label: "Lunes", hours: "8:00 – 20:00" },
+    { day: "martes", label: "Martes", hours: "8:00 – 20:00" },
+    { day: "miercoles", label: "Miércoles", hours: "8:00 – 20:00" },
+    { day: "jueves", label: "Jueves", hours: "8:00 – 20:00" },
+    { day: "viernes", label: "Viernes", hours: "8:00 – 20:00" },
+    { day: "sabado", label: "Sábado", hours: "8:00 – 14:00" },
     { day: "domingo", label: "Domingo", hours: "Cerrado" },
   ] satisfies BusinessHours[],
 
