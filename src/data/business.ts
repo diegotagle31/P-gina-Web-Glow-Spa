@@ -108,7 +108,7 @@ export const business = {
   // Reemplázalo si Glow Spa cuenta con una línea de atención telefónica distinta.
   phoneDisplay: "+52 55 4538 7089",
   phoneE164: "+525545387089",
-  email: "contacto@glowspa.example.mx", // PENDIENTE
+  email: "info@glowspa.info",
 
   // --- WhatsApp ---
   whatsappNumber: "525545387089", // solo dígitos, con código de país, sin "+"
